@@ -9,6 +9,16 @@
 
 </div>
 
+## Problem statement
+
+A Power BI dashboard on the NIFTY 50 needs fresh prices plus fundamentals, financials and shareholding for all
+50 companies. No single free source gives all of that, and copying it by hand goes stale within minutes.
+
+## Solution
+
+Two scripts: a full pipeline that gathers five CSV sheets (history, performance, fundamentals, financials,
+shareholding) from free sources, and a live updater that refreshes prices every minute for Power BI.
+
 ## ✨ Highlights
 
 - All 50 constituents
@@ -91,6 +101,18 @@ pip install nsepython
 - Site/API changes, rate limits, or missing ticker mappings may produce missing/incomplete data for some companies.
 - Shareholding and mutual funds info is best-effort and not guaranteed for every company.
 
+## Architecture
+
+```
+nifty50_full_pipeline.py: yfinance + light scraping (requests, BeautifulSoup) -> 5 CSV sheets
+live_update.py: schedule every 1 min -> yfinance quotes -> nifty50_live.csv -> Power BI refresh
+```
+
+## Tech stack
+
+Python, pandas, NumPy, yfinance, requests, BeautifulSoup, schedule, Power BI.
+
+
 ## License
 
 Open-source under the MIT License.
@@ -98,3 +120,5 @@ Open-source under the MIT License.
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
